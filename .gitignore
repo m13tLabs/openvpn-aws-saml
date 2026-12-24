@@ -1,0 +1,4 @@
+*.ovpn
+__pycache__/
+RELEASE_NOTES.md
+*.log

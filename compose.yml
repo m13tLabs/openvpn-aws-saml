@@ -1,0 +1,19 @@
+services:
+  vpn:
+    image: ghcr.io/m13tlabs/openvpn-aws-saml:latest
+    build: .
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    ports:
+      - "127.0.0.1:35001:35001"  # login; AWS fixes the port
+      - "127.0.0.1:8888:8888"    # HTTP proxy
+    environment:
+      - HTTPPROXY=on
+    volumes:
+      - ./profile.ovpn:/vpn/profile.ovpn:ro
+    restart: unless-stopped
+
+  # Anything that should be inside the VPN shares the network namespace:
+  # app:
+  #   image: alpine
+  #   network_mode: "service:vpn"
