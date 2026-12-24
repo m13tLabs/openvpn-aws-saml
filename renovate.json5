@@ -5,5 +5,12 @@
   ],
   "extends": [
     "github>m13tLabs/renovate-config#v0.2.0"
+  ],
+  "packageRules": [
+    {
+      // openvpn-aws.patch is written for 2.6.
+      "matchPackageNames": ["OpenVPN/openvpn"],
+      "allowedVersions": "<2.7"
+    }
   ]
 }
