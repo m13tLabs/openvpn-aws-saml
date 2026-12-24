@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=alpine
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 FROM alpine:${ALPINE_VERSION} AS build
 # renovate: datasource=github-tags depName=OpenVPN/openvpn versioning=semver
 ARG OPENVPN_VERSION=2.6.24
