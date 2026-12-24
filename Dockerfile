@@ -2,7 +2,7 @@
 ARG ALPINE_VERSION=3.24
 FROM alpine:${ALPINE_VERSION} AS build
 # renovate: datasource=github-tags depName=OpenVPN/openvpn versioning=semver
-ARG OPENVPN_VERSION=2.6.24
+ARG OPENVPN_VERSION=2.7.10
 # Checksum of the release tarball. Update it together with the version.
 ARG OPENVPN_SHA256=159bd402bac1dfba4aafb021bf788be6a18b2238d1214d60fdc6713a72cf1f32
 # hadolint ignore=DL3018
